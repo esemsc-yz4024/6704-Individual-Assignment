@@ -1,0 +1,11 @@
+name: comp6704-individual-assignment
+channels:
+  - defaults
+dependencies:
+  - python=3.12.12
+  - numpy=2.3.5
+  - scipy=1.16.3
+  - pip=25.3
+  - pip:
+      - matplotlib==3.10.7
+      - pytest==9.0.1
