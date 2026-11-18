@@ -23,7 +23,7 @@ class OptimizationResult:
 
 
 def optimize(
-    objective, theta0, method, step_size, *, max_iterations=1000,
+    objective, theta0, method, step_size, *, max_iterations=2000,
     gradient_tolerance=1e-6, beta1=0.9, beta2=0.999, epsilon=1e-8,
 ):
     """Record diagnostics at the actual iterates, including for NAG."""

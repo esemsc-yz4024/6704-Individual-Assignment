@@ -20,3 +20,13 @@ python -m pytest -q
 ```
 
 `run.py` prints the feature matrix shapes, the SciPy reference objective value, and the loss, gradient norm, and stopping status for each optimizer on the training set. The current Adam run uses a learning rate of `0.01`.
+
+## Benchmark
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python run.py --benchmark results
+```
+
+The benchmark selects Adam's learning rate on the validation set and evaluates each final model on the test set. It writes a results table, a learning-rate sensitivity table, convergence data, and two plots to the specified directory. Optimizer times are the median of three runs after one warm-up.
+
+All optimizers stop when the gradient norm is at most `1e-6` or after `2000` updates.
